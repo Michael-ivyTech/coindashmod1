@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://cxkaya20jqh8g"]
+
+[ext_resource type="Script" path="res://main.gd" id="1_fnhya"]
+[ext_resource type="PackedScene" uid="uid://bnuv0bk47jhn4" path="res://player.tscn" id="1_no16b"]
+[ext_resource type="Texture2D" uid="uid://c82ac4qiq1u51" path="res://assets/grass.png" id="1_yo6oa"]
+[ext_resource type="PackedScene" uid="uid://r4nmdro6uwyf" path="res://coin.tscn" id="2_3phx4"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_fnhya")
+coin_scene = ExtResource("2_3phx4")
+
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_yo6oa")
+
+[node name="GameTimer" type="Timer" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("1_no16b")]
