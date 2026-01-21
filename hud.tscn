@@ -51,7 +51,7 @@ label_settings = SubResource("LabelSettings_aisip")
 vertical_alignment = 1
 
 [node name="Timer" type="Timer" parent="."]
-wait_time = 4096.0
+wait_time = 5.0
 
 [node name="StartButton" type="Button" parent="."]
 anchors_preset = 7

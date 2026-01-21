@@ -1,5 +1,6 @@
 extends Node
 @export var coin_scene : PackedScene
+@export var powerup_scene : PackedScene
 @export var playtime = 30
 var level = 1
 var score = 0
@@ -23,6 +24,7 @@ func spawn_coins():
 			randi_range(0, screensize.y))
 	$LevelSound.play()
 
+
 func new_game():
 	playing = true
 	level = 1
@@ -41,6 +43,8 @@ func _process(delta: float) -> void:
 		level += 1
 		time_left += 5
 		spawn_coins()
+		$PowerupTimer.wait_time = randf_range(5, 10)
+		$PowerupTimer.start()
 
 
 func _on_game_timer_timeout() -> void:
@@ -54,10 +58,16 @@ func _on_player_hurt() -> void:
 	game_over()
 
 
-func _on_player_pickup() -> void:
-	score += 1
-	$HUD.update_score(score)
-	$CoinSound.play()
+func _on_player_pickup(type):
+	match type:
+		"coin":
+			$CoinSound.play()
+			score += 1
+			$HUD.update_score(score)
+		"powerup":
+			$PowerupSound.play()
+			time_left += 5
+			$HUD.update_timer(time_left)
 	
 func game_over():
 	playing = false
